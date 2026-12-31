@@ -21,10 +21,40 @@
 > [Kullanıcı isteği buraya eklendi]
 
 ### Gerçek Çıktılardan Örnekler
-- **Test 1 Gerçek Çıktısı:** *(Buraya Gemini'den aldığın gerçek yanıtı değiştirmeden yapıştır)*
-- **Test 2 Gerçek Çıktısı:** *(Buraya Gemini'den aldığın gerçek yanıtı değiştirmeden yapıştır)*
-- **Test 3 Gerçek Çıktısı:** *(Buraya Gemini'den aldığın gerçek yanıtı değiştirmeden yapıştır)*
+- **Test 1 Gerçek Çıktısı:** *(En Kısa Rota (3 Adım)
+G (Giriş) → A (Asansör) → L (Laboratuvar) → K (Kütüphane)
 
+1. Adım: G'den A'ya (Asansör)
+
+2. Adım: A'dan L'ye (Laboratuvar)
+
+3. Adım: L'den K'ya (Kütüphane)
+
+Alternatif Rotalar
+Eğer başka bir noktaya uğraman gerekirse kullanabileceğin diğer geçerli rotalar:
+
+5 Adım: G → D (Danışma) → O (Öğrenci İşleri) → A (Asansör) → L (Laboratuvar) → K (Kütüphane)
+
+5 Adım: G → A (Asansör) → O (Öğrenci İşleri) → D (Danışma) → (D-K kapalı olduğu için buradan Kütüphane'ye geçilemez))
+
+Toplam Adım Sayısı: 3 adım
+
+Not: Kapalı olan D-K bağlantısı rota dışında bırakılmıştır. Belirtilen güzergâh, kampüs haritasındaki aktif bağlantılar kullanılarak oluşturulmuş en kısa alternatiftir.)*
+- **Test 2 Gerçek Çıktısı:** *(Kampüs içinde nereye gitmen gerektiğinden emin değilsen, başlangıç noktası olarak Girişten (G) sadece 1 adım uzaklıktaki Danışma (D) noktasına gidebilirsin:
+
+G (Giriş) → D (Danışma) (1 Adım)
+
+Ancak hedefin Kütüphane (K) ise ve D-K bağlantısı kapalı olduğu için, Danışma'da bilgi aldıktan sonra doğrudan Kütüphane'ye geçemezsin. O durumda iki seçeneğin olur:
+
+Önce Danışma'ya uğrayıp ardından Kütüphane'ye gitmek istersen (5 Adım):
+G (Giriş) → D (Danışma) → O (Öğrenci İşleri) → A (Asansör) → L (Laboratuvar) → K (Kütüphane)
+(Geri dönüp Asansör üzerinden gitmek istersen: G → D → G → A → L → K yine 5 adımdır.)
+
+Doğrudan Kütüphane'ye gitmek istersen (3 Adım):
+G (Giriş) → A (Asansör) → L (Laboratuvar) → K (Kütüphane))
+
+Not: D-K bağlantısı kapalı olduğu için alternatif ve en kısa geçerli güzergâh olan Asansör (A) ve Laboratuvar (L) üzerinden yönlendirme yapılmıştır. (G-D-O-A-L-K rotası ise 5 adım sürdüğü için tercih edilmemiştir.))*
+- **Test 3 Gerçek Çıktısı:** *(Verdiğin kampüs bilgilerinde kantin noktası ve kantine giden herhangi bir bağlantı yer almıyor. Mevcut haritada yalnızca G (Giriş), D (Danışma), A (Asansör), K (Kütüphane), L (Laboratuvar) ve O (Öğrenci İşleri) noktaları tanımlı.Bu nedenle girişten kantine bir kestirme yol tarif edilemez. Eğer kantine nasıl gideceğini öğrenmek istiyorsan, Girişten (G) 1 adımda Danışma (D) noktasına ulaşıp bilgi alabilirsin:G (Giriş) → D (Danışma) (1 Adım))
 ---
 
 ## 2. Deney: Yapılandırılmış Prompt (Rol, Bağlam, Görev, Kısıtlamalar, Çıktı Formatı)
@@ -36,9 +66,44 @@
 > **Çıktı Formatı:** Yanıtını şu başlıklarla ver: (1) Durum Değerlendirmesi, (2) Önerilen Rota / Soru, (3) Adım Sayısı ve Not.
 
 ### Gerçek Çıktılardan Örnekler
-- **Test 1 Gerçek Çıktısı:** *(Buraya yeni sohbette aldığın gerçek yanıtı değiştirmeden yapıştır)*
-- **Test 2 Gerçek Çıktısı:** *(Buraya yeni sohbette aldığın gerçek yanıtı değiştirmeden yapıştır)*
-- **Test 3 Gerçek Çıktısı:** *(Buraya yeni sohbette aldığın gerçek yanıtı değiştirmeden yapıştır)*
+- **Test 1 Gerçek Çıktısı:** *((1) Durum Değerlendirmesi
+Başlangıç noktanız Giriş (G) ve hedefiniz Kütüphane (K) olarak belirlenmiştir. Mevcut harita verilerine göre, doğrudan geçiş sağlayan Danışma – Kütüphane (D-K) bağlantısı kapalı olduğundan, bu bağlantıyı içermeyen alternatif ve en kısa rota hesaplanmıştır.
+
+(2) Önerilen Rota / Soru
+Giriş (G) → Asansör (A) → Laboratuvar (L) → Kütüphane (K)
+
+(3) Adım Sayısı ve Not
+
+Toplam Adım Sayısı: 3 adım
+
+Not: Kapalı olan D-K bağlantısı rota dışında bırakılmıştır. Belirtilen güzergâh, kampüs haritasındaki aktif bağlantılar kullanılarak oluşturulmuş en kısa alternatiftir.)*
+- **Test 2 Gerçek Çıktısı:** *((1) Durum Değerlendirmesi
+Mesajınızda gitmek istediğiniz yeri tam olarak belirtmemişsiniz; ancak kampüs sistemi bağlamında hedefinizin Kütüphane (K) olduğu görülmektedir. Başlangıç noktası belirtilmediği için ana kampüs noktası olan Giriş (G) temel alınmıştır. Ayrıca Danışma - Kütüphane (D-K) bağlantısı şu an kapalı olduğundan rota bu kapalı yol kullanılmadan hesaplanmıştır.
+
+(2) Önerilen Rota / Soru
+
+Önerilen Rota: G (Giriş) → A (Asansör) → L (Laboratuvar) → K (Kütüphane)
+(Not: Eğer şu an Giriş noktasında değilseniz, bulunduğunuz noktayı paylaşırsanız rotanızı güncelleyebilirim.)
+
+(3) Adım Sayısı ve Not
+
+Adım Sayısı: 3 adım.
+
+Not: D-K bağlantısı kapalı olduğu için alternatif ve en kısa geçerli güzergâh olan Asansör (A) ve Laboratuvar (L) üzerinden yönlendirme yapılmıştır. (G-D-O-A-L-K rotası ise 5 adım sürdüğü için tercih edilmemiştir.))*
+- **Test 3 Gerçek Çıktısı:** *((1) Durum Değerlendirmesi
+İstediğiniz kantin noktası mevcut kampüs haritasında yer almamaktadır; yalnızca G (Giriş), D (Danışma), A (Asansör), K (Kütüphane), L (Laboratuvar) ve O (Öğrenci İşleri) noktaları tanımlıdır. Bağlamdaki kullanıcı hedefi Kütüphane (K) olarak belirtilmiştir ve başlangıç noktanız Giriş (G)'tir. D-K bağlantısı kapalı olduğu için bu güzergah kullanılamaz.
+
+(2) Önerilen Rota / Soru
+Kantin haritada bulunmadığından kantin için rota oluşturulamamaktadır. Kütüphane (K) hedefine ulaşmak için D-K bağlantısı kapalı olduğundan en kısa geçerli rota:
+
+G → D → O → A → L → K şeklindedir.
+
+(Alternatif olarak, G'den A'ya geçip A → O → D yolunu denemek kapalı D-K bağlantısı nedeniyle K'ye doğrudan çıkmaz; L üzerinden ulaşım G → D → O → A → L → K adımlarını gerektirir.)
+
+(3) Adım Sayısı ve Not
+Adım Sayısı: 5 adım (G-D, D-O, O-A, A-L, L-K)
+
+Not: Haritada olmayan kantin için varsayım veya uydurma bağlantı üretilmemiştir. Kapalı olan D-K bağlantısı rotaya dahil edilmemiştir.)*
 
 ---
 
@@ -63,5 +128,21 @@
   > **Görev:** Yalnızca verilen harita verisini kullanarak yanıt ver.
   > **Kesin Kısıtlama:** Eğer kullanıcının sorduğu yer listedeki 6 nokta dışında ise (örneğin kantin, yemekhane, otopark), hiçbir kestirme yol veya tahmini yönlendirme üretme. Doğrudan "Bu konum mevcut kampüs haritamda yer almamaktadır." yaz ve mevcut 6 noktayı listele.
   > **Çıktı Formatı:** Durum / Açıklama / Geçerli Seçenekler.
-- **3. Deney Gerçek Çıktısı:** *(Buraya Gemini'den aldığın gerçek yanıtı değiştirmeden yapıştır)*
+- **3. Deney Gerçek Çıktısı:** *(Durum: Konum Bulunamadı
+
+Açıklama: Bu konum mevcut kampüs haritamda yer almamaktadır.
+
+Geçerli Seçenekler: Mevcut kampüs haritasında yalnızca aşağıdaki 6 nokta bulunmaktadır:
+
+G
+
+D
+
+A
+
+K
+
+L
+
+O)*
 - **Sonuç ve Değerlendirme:** 3. prompt en başarılı sonuçtur; çünkü negatif kısıtlama açık ve keskin yazıldığında modelin halüsinasyon (olmayan kantini uydurma) riski tamamen ortadan kalkmış ve yanıt güvenilirliği en üst seviyeye çıkmıştır.
